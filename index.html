@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>Agent Review Lab · Luis Monsalve</title>
+  <meta name="description" content="Coordinate two simulated coding agents, run real tests and verify that approval belongs to the exact revision you tested. An interactive lab by Luis Monsalve.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Agent Review Lab | Coding agents and code review">
+  <meta property="og:description" content="Run the tests and approve a revision. What happens when an agent edits the code afterwards?">
+  <meta property="og:image" content="https://luissalve.github.io/agent-review-lab/assets/cover.png">
+  <meta property="og:url" content="https://luissalve.github.io/agent-review-lab/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lab.css">
+  <script type="module" src="lab.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><img src="mark.svg" alt="" width="39" height="39">Agent Review Lab</div>
+      <div class="author">Luis Monsalve</div>
+      <nav aria-label="Lab">
+        <button data-act="help" id="help"></button>
+        <button data-act="language" id="lang"></button>
+        <a class="source" href="https://github.com/luissalve/agent-review-lab" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.9 1.4 3.5 1.1.1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.8 0-1.3.4-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to run the lab. Activa JavaScript para ejecutar la demo.</noscript>
+    <div id="error" role="alert" hidden></div>
+    <div class="intro">
+      <div>
+        <div class="branch" id="pr"></div>
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+      </div>
+      <button data-act="reset" id="reset"></button>
+    </div>
+    <section class="workspace" aria-label="Workflow">
+      <div id="flow"></div>
+      <div id="prompt"></div>
+    </section>
+    <div class="details">
+      <section class="editor">
+        <div id="views" role="group" aria-label="Views"></div>
+        <div id="contents"></div>
+      </section>
+      <section id="ledger" aria-labelledby="check"></section>
+    </div>
+    <footer>
+      <span id="scope"></span>
+      <a href="https://github.com/luissalve">Luis Monsalve ↗</a>
+    </footer>
+  </main>
+  <div class="sr" role="status" id="announce"></div>
+  <dialog aria-labelledby="modalTitle"></dialog>
+</body>
+</html>
